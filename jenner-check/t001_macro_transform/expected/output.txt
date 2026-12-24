@@ -1,0 +1,234 @@
+                                                   The Jenner System             14:25 Thursday, December 24, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: logodds                                               
+
+                                         Number of Observations Read         5
+                                         Number of Observations Used         5
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.01014   0.01014      0.02    0.9015
+                           Error                   3   1.68113   0.56038                    
+                           Corrected Total         4   1.69127                              
+
+                               Root MSE             0.74858    R-Square            0.0060
+                               Dependent Mean      -1.99547    Adj R-Sq           -0.3253
+                               Coeff Var          -37.51406
+
+                                                  Parameter Estimates                          
+
+                                             Parameter  Standard                       Variance
+                        Variable         DF   Estimate     Error   t Value  Pr > |t|  Inflation
+                        ---------  --------  ---------  --------  --------  --------  ---------
+                        Intercept         1   -2.12001   0.98427     -2.15    0.1203          0
+                        variable          1    0.00207   0.01537      0.13    0.9015    1.00000
+
+                                               Collinearity Diagnostics                  
+
+                                                    Condition  --Proportion of Variation-
+                                Number  Eigenvalue      Index      Intercept     variable
+                              --------  ----------  ---------  -------------  -----------
+                                     1     1.94038    1.00000        0.02981      0.02981
+                                     2     0.05962    5.70486        0.97019      0.97019
+
+                                                   The Jenner System             14:25 Thursday, December 24, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: logodds                                               
+
+                                         Number of Observations Read         5
+                                         Number of Observations Used         5
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.06473   0.06473      0.12    0.7525
+                           Error                   3   1.62654   0.54218                    
+                           Corrected Total         4   1.69127                              
+
+                               Root MSE             0.73633    R-Square            0.0383
+                               Dependent Mean      -1.99547    Adj R-Sq           -0.2823
+                               Coeff Var          -36.89997
+
+                                                  Parameter Estimates                          
+
+                                             Parameter  Standard                       Variance
+                        Variable         DF   Estimate     Error   t Value  Pr > |t|  Inflation
+                        ---------  --------  ---------  --------  --------  --------  ---------
+                        Intercept         1   -2.24061   0.78215     -2.86    0.0643          0
+                        inverse           1   12.28583  35.55619      0.35    0.7525    1.00000
+
+                                               Collinearity Diagnostics                  
+
+                                                    Condition  --Proportion of Variation-
+                                Number  Eigenvalue      Index      Intercept      inverse
+                              --------  ----------  ---------  -------------  -----------
+                                     1     1.90705    1.00000        0.04647      0.04647
+                                     2     0.09295    4.52968        0.95353      0.95353
+
+                                                   The Jenner System             14:25 Thursday, December 24, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: logodds                                               
+
+                                         Number of Observations Read         5
+                                         Number of Observations Used         5
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.02668   0.02668      0.05    0.8405
+                           Error                   3   1.66459   0.55486                    
+                           Corrected Total         4   1.69127                              
+
+                               Root MSE             0.74489    R-Square            0.0158
+                               Dependent Mean      -1.99547    Adj R-Sq           -0.3123
+                               Coeff Var          -37.32911
+
+                                                  Parameter Estimates                           
+
+                                              Parameter  Standard                       Variance
+                       Variable           DF   Estimate     Error   t Value  Pr > |t|  Inflation
+                       -----------  --------  ---------  --------  --------  --------  ---------
+                       Intercept           1   -2.32401   1.53485     -1.51    0.2272          0
+                       rootinverse         1    2.38708  10.88595      0.22    0.8405    1.00000
+
+                                               Collinearity Diagnostics                  
+
+                                                    Condition  --Proportion of Variation-
+                                Number  Eigenvalue      Index    Intercept    rootinverse
+                              --------  ----------  ---------  -----------  -------------
+                                     1     1.97616    1.00000      0.01192        0.01192
+                                     2     0.02384    9.10503      0.98808        0.98808
+
+                                                   The Jenner System             14:25 Thursday, December 24, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: logodds                                               
+
+                                         Number of Observations Read         5
+                                         Number of Observations Used         5
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   1  0.00035072  0.00035072      0.00    0.9817
+                         Error                   3     1.69092     0.56364                    
+                         Corrected Total         4     1.69127                                
+
+                               Root MSE             0.75076    R-Square            0.0002
+                               Dependent Mean      -1.99547    Adj R-Sq           -0.3331
+                               Coeff Var          -37.62317
+
+                                                  Parameter Estimates                          
+
+                                             Parameter  Standard                       Variance
+                        Variable         DF   Estimate     Error   t Value  Pr > |t|  Inflation
+                        ---------  --------  ---------  --------  --------  --------  ---------
+                        Intercept         1   -2.03839   1.75313     -1.16    0.3290          0
+                        root              1    0.00564   0.22610      0.02    0.9817    1.00000
+
+                                               Collinearity Diagnostics                  
+
+                                                    Condition  --Proportion of Variation-
+                                Number  Eigenvalue      Index      Intercept         root
+                              --------  ----------  ---------  -------------  -----------
+                                     1     1.98149    1.00000        0.00926      0.00926
+                                     2     0.01851   10.34643        0.99074      0.99074
+
+                                                   The Jenner System             14:25 Thursday, December 24, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: logodds                                               
+
+                                         Number of Observations Read         5
+                                         Number of Observations Used         5
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.05354   0.05354      0.10    0.7747
+                           Error                   3   1.63773   0.54591                    
+                           Corrected Total         4   1.69127                              
+
+                               Root MSE             0.73886    R-Square            0.0317
+                               Dependent Mean      -1.99547    Adj R-Sq           -0.2911
+                               Coeff Var          -37.02668
+
+                                                  Parameter Estimates                            
+
+                                             Parameter    Standard                       Variance
+                       Variable         DF    Estimate       Error   t Value  Pr > |t|  Inflation
+                       ---------  --------  ----------  ----------  --------  --------  ---------
+                       Intercept         1    -2.16152     0.62475     -3.46    0.0406          0
+                       square            1  0.00004027  0.00012858      0.31    0.7747    1.00000
+
+                                               Collinearity Diagnostics                  
+
+                                                    Condition  --Proportion of Variation-
+                                Number  Eigenvalue      Index      Intercept       square
+                              --------  ----------  ---------  -------------  -----------
+                                     1     1.84869    1.00000        0.07566      0.07566
+                                     2     0.15131    3.49540        0.92434      0.92434
+
+                                                   The Jenner System             14:25 Thursday, December 24, 2026     6
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: logodds                                               
+
+                                         Number of Observations Read         5
+                                         Number of Observations Used         5
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.00500   0.00500      0.01    0.9308
+                           Error                   3   1.68627   0.56209                    
+                           Corrected Total         4   1.69127                              
+
+                               Root MSE             0.74973    R-Square            0.0030
+                               Dependent Mean      -1.99547    Adj R-Sq           -0.3294
+                               Coeff Var          -37.57139
+
+                                                  Parameter Estimates                          
+
+                                             Parameter  Standard                       Variance
+                        Variable         DF   Estimate     Error   t Value  Pr > |t|  Inflation
+                        ---------  --------  ---------  --------  --------  --------  ---------
+                        Intercept         1   -1.69233   3.23096     -0.52    0.6367          0
+                        log               1   -0.07550   0.80039     -0.09    0.9308    1.00000
+
+                                               Collinearity Diagnostics                  
+
+                                                    Condition  --Proportion of Variation-
+                                Number  Eigenvalue      Index      Intercept          log
+                              --------  ----------  ---------  -------------  -----------
+                                     1     1.99460    1.00000        0.00270      0.00270
+                                     2     0.00540   19.22070        0.99730      0.99730
+
+                                                   The Jenner System             14:25 Thursday, December 24, 2026     7
+
+ Obs   varname     variable    inverse   rootinverse         root     square          log   max_at                 max
+
+  1    income    .005998039   0.038274     0.015775    .000207370   0.031658   .002957434   Inverse           0.038274
+
