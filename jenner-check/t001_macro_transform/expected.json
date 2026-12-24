@@ -1,0 +1,9 @@
+{
+  "_captured_at": "2026-12-24T14:25:57Z",
+  "_captured_run_id": "r_0120681ec584412184363f46c1c3678f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": ["NOTE: The data set WORK.BASE has 100 observations and 2 variables.", "NOTE: Table WORK.TRANSFORM created, with 1 rows and 7 columns.", "NOTE: Table WORK.XTEMP has been dropped."],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

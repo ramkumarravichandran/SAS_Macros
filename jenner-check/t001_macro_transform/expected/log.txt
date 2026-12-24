@@ -1,0 +1,366 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Mock input for the %transform macro: a binary outcome (bad) and one positive numeric predictor */
+4          data work.base;
+5            call streaminit(2024);
+6            do i = 1 to 100;
+7              income  = round(20 + 80*rand('uniform'), 0.1);
+8              p = 1/(1+exp(-(-1 - 0.01*income)));
+9              bad = (rand('uniform') < p);
+10             output;
+11           end;
+12           drop i p;
+13         run;
+
+NOTE: The data set WORK.BASE has 100 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14         /*Contact: ram.nit05@gmail.com*/
+15         /*Macro helps choose the best transformation from one of 8 (Square, log, etc.) based on R2 values*/
+16         %MACRO transform(basedata, depvar, groups, destination);
+17
+18         PROC CONTENTS DATA = &basedata OUT = varlabel NOPRINT;
+19         RUN;
+20
+21         DATA varlabel;
+22         SET  varlabel;
+23
+24         IF UPCASE(name) = UPCASE("&depvar") OR type NE 1 THEN
+25          DELETE;
+26
+27         IF label = '' THEN
+28          label = name;
+29
+30         RUN;
+31
+32         DATA _NULL_;
+33         SET varlabel;
+34
+35         CALL SYMPUT('indepvar' || LEFT(PUT(_N_, 4.)), TRIM(name));
+36
+37         RUN;
+38
+39         PROC SQL NOPRINT;
+40         SELECT COUNT(*)
+41         INTO :indepvarnum
+42         FROM varlabel
+43         ;
+44         QUIT;
+45
+46         %DO i = 1 %TO &indepvarnum;
+47
+48         /* DM LOG 'CLEAR' CONTINUE;*/
+49         /* DM OUTPUT 'CLEAR' CONTINUE;*/
+50
+51          PROC RANK DATA = &basedata OUT = xtemp GROUPS = &groups;
+52          VAR &&indepvar&i. ;
+53          RANKS rank;
+54          RUN;
+55
+56          PROC SQL;
+57          CREATE TABLE regdata AS
+58          SELECT rank,
+59          LOG(AVG(&depvar) / (1 - AVG(&depvar))) AS logodds,
+60          AVG(&&indepvar&i.) AS variable,
+61          AVG(1 / &&indepvar&i.) AS inverse,
+62          AVG(1 / SQRT(&&indepvar&i.)) AS rootinverse,
+63          AVG(SQRT(&&indepvar&i.)) AS root,
+64          AVG(&&indepvar&i. * &&indepvar&i.) AS square,
+65          AVG(LOG(&&indepvar&i.)) AS log
+66          FROM xtemp
+67          GROUP BY rank
+68          ;
+69          QUIT;
+70
+71          ODS OUTPUT FITSTATISTICS = rsq_1;
+72
+73          PROC REG DATA = regdata;
+74          MODEL logodds = variable
+75          /VIF COLLIN;
+76          RUN;
+77          QUIT;
+78
+79          ODS OUTPUT FITSTATISTICS = rsq_2;
+80
+81          PROC REG DATA = regdata;
+82          MODEL logodds = inverse
+83          /VIF COLLIN;
+84          RUN;
+85          QUIT;
+86
+87          ODS OUTPUT FITSTATISTICS = rsq_3;
+88
+89          PROC REG DATA = regdata;
+90          MODEL logodds = rootinverse
+91          /VIF COLLIN;
+92          RUN;
+93          QUIT;
+94
+95          ODS OUTPUT FITSTATISTICS = rsq_4;
+96
+97          PROC REG DATA = regdata;
+98          MODEL logodds = root
+99          /VIF COLLIN;
+100         RUN;
+101         QUIT;
+102
+103         ODS OUTPUT FITSTATISTICS = rsq_5;
+104
+105         PROC REG DATA = regdata;
+106         MODEL logodds = square
+107         /VIF COLLIN;
+108         RUN;
+109         QUIT;
+110
+111         ODS OUTPUT FITSTATISTICS = rsq_6;
+112
+113         PROC REG DATA = regdata;
+114         MODEL logodds = log
+115         /VIF COLLIN;
+116         RUN;
+117         QUIT;
+118
+119         %IF &i = 1 %THEN
+120         %DO;
+121          PROC SQL;
+122          CREATE TABLE transform AS
+123          SELECT
+124           "&&indepvar&i." AS varname LENGTH = 35,
+125           a.nvalue2 AS variable,
+126           b.nvalue2 AS inverse,
+127           c.nvalue2 AS rootinverse,
+128           d.nvalue2 AS root,
+129           e.nvalue2 AS square,
+130           f.nvalue2 AS log
+131          FROM rsq_1 a, rsq_2 b, rsq_3 c, rsq_4 d, rsq_5 e, rsq_6 f
+132          WHERE UPCASE(a.label2) = "R-SQUARE"
+133          AND   UPCASE(b.label2) = "R-SQUARE"
+134          AND   UPCASE(c.label2) = "R-SQUARE"
+135          AND   UPCASE(d.label2) = "R-SQUARE"
+136          AND   UPCASE(e.label2) = "R-SQUARE"
+137          AND   UPCASE(f.label2) = "R-SQUARE"
+138          ;
+139          QUIT;
+140         %END;
+141         %ELSE
+142         %DO;
+143          PROC SQL;
+144          INSERT INTO transform
+145          SELECT
+146           "&&indepvar&i." AS varname,
+147           a.nvalue2 AS variable,
+148           b.nvalue2 AS inverse,
+149           c.nvalue2 AS rootinverse,
+150           d.nvalue2 AS root,
+151           e.nvalue2 AS square,
+152           f.nvalue2 AS log
+153          FROM rsq_1 a, rsq_2 b, rsq_3 c, rsq_4 d, rsq_5 e, rsq_6 f
+154          WHERE UPCASE(a.label2) = "R-SQUARE"
+155          AND   UPCASE(b.label2) = "R-SQUARE"
+156          AND   UPCASE(c.label2) = "R-SQUARE"
+157          AND   UPCASE(d.label2) = "R-SQUARE"
+158          AND   UPCASE(e.label2) = "R-SQUARE"
+159          AND   UPCASE(f.label2) = "R-SQUARE"
+160          ;
+161          QUIT;
+162         %END;
+163
+164         PROC SQL;
+165         DROP TABLE xtemp, regdata, rsq_1, rsq_2, rsq_3, rsq_4, rsq_5, rsq_6;
+166         QUIT;
+167
+168        /* DM LOG 'CLEAR' CONTINUE;*/
+169        /* DM ODSRESULTS 'CLEAR' CONTINUE;*/
+170
+171        %END;
+172
+173        DATA transform;
+174        SET  transform;
+175
+176        FORMAT max_at $15.;
+177
+178        max = MAX(of variable, inverse, rootinverse, root, square, log);
+179
+180        IF variable = max THEN
+181         max_at = "Variable";
+182
+183        IF inverse = max THEN
+184         max_at = "Inverse";
+185
+186        IF rootinverse = max THEN
+187         max_at = "Root Inverse";
+188
+189        IF root = max THEN
+190         max_at = "Root";
+191
+192        IF square = max THEN
+193         max_at = "Square";
+194
+195        IF log = max THEN
+196         max_at = "Log";
+197
+198        RUN;
+199
+200        FILENAME outfile "&destination./transform.csv";
+201
+202        DATA _NULL_;
+203        SET  transform;
+204        FILE outfile DLM = ',' DSD DROPOVER LRECL = 32767;
+205
+206        IF _N_ = 1 THEN
+207         PUT
+208          "Varname,"
+209          "Variable,"
+210          "Inverse,"
+211          "Root Inverse,"
+212          "Root,"
+213          "Square,"
+214          "Log,"
+215          "Max,"
+216          "Max At"
+217          ;
+218
+219        PUT
+220         varname $
+221         variable
+222         inverse
+223         rootinverse
+224         root
+225         square
+226         log
+227         max
+228         max_at
+229        ;
+230        ;
+231
+232        RUN;
+233
+234        %MEND;
+235
+236
+237        %transform(work.base, bad, 5, .);
+NOTE: The data set WORK.VARLABEL has 2 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.VARLABEL.
+NOTE: The data set WORK.VARLABEL has 1 observations and 41 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.VARLABEL.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 100 observations read from the data set WORK.BASE.
+NOTE: The data set WORK.XTEMP has 100 observations and 3 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.REGDATA created, with 5 rows and 8 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The data set WORK.RSQ_1 has 3 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK.RSQ_2 has 3 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK.RSQ_3 has 3 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK.RSQ_4 has 3 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK.RSQ_5 has 3 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK.RSQ_6 has 3 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+NOTE: Table WORK.TRANSFORM created, with 1 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+NOTE: Table WORK.XTEMP has been dropped.
+NOTE: Table WORK.REGDATA has been dropped.
+NOTE: Table WORK.RSQ_1 has been dropped.
+NOTE: Table WORK.RSQ_2 has been dropped.
+NOTE: Table WORK.RSQ_3 has been dropped.
+NOTE: Table WORK.RSQ_4 has been dropped.
+NOTE: Table WORK.RSQ_5 has been dropped.
+NOTE: Table WORK.RSQ_6 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TRANSFORM.
+NOTE: The data set WORK.TRANSFORM has 1 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Writing to fileref outfile (/tmp/work/r_0120681ec584412184363f46c1c3678f/transform.csv)
+
+NOTE: There were 1 observations read from the data set WORK.TRANSFORM.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+238
+239        proc print data=work.transform; run;
+
+NOTE: There were 1 observations read from the data set WORK.TRANSFORM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

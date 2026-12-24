@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_transform",
+  "source_file": "macro_transform.sas",
+  "source_blob_sha": "c81481682aa195f4c3ba962e1ba9bafe1b05d7ad",
+  "source_commit": "3c1f4f908f1f950d4c9af29b36a960cacf3c50a1",
+  "notes": "%transform macro included verbatim; a mock 100-row data step (binary 'bad' outcome, one numeric predictor 'income') supplies the input and the macro is called with 5 rank groups and the current directory as destination."
+}
